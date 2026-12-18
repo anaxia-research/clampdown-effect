@@ -104,8 +104,8 @@ plt.rcParams.update({'font.size': 9, 'font.family': 'serif', 'axes.linewidth': 0
 FIGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figs"); os.makedirs(FIGS, exist_ok=True)
 ms2 = [m for m in range(6, 401, 4)]
 fig, ax = plt.subplots(figsize=(5.2, 3.0))
-ax.plot(ms2, [math.log10(abs(Ltab[m])) for m in ms2], 'o', mfc='white', mec='k', ms=2.5, label=r'$\log_{10}|L(m)|$')
-ax.plot(ms2, [math.log10(12*m) for m in ms2], 'k-', lw=1.0, label=r'$\log_{10}(12m)$')
+ax.plot(ms2, [math.log10(abs(Ltab[m])) for m in ms2], 'o', mfc='white', mec='#1f5fbf', ms=2.5, label=r'$\log_{10}|L(m)|$')
+ax.plot(ms2, [math.log10(12*m) for m in ms2], '-', color='#c0392b', lw=1.0, label=r'$\log_{10}(12m)$')
 ax.set_xlabel(r'$m\equiv 2$ (mod 4)'); ax.set_xlim(0, 400); ax.grid(True); ax.legend(loc='upper left')
 fig.tight_layout(); fig.savefig(os.path.join(FIGS, "two_constraint.pdf")); plt.close(fig)
 print("time %.1f s" % (time.time()-t0))

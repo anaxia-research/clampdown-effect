@@ -75,7 +75,7 @@ print("  bosonic log-concavity for k<=20, 2<=n<=199:", lcB)
 fig, ax = plt.subplots(figsize=(5.2, 3.2))
 for k, st in [(1, '-'), (2, '--'), (5, '-.'), (10, ':')]:
     ns = list(range(1, 201))
-    ax.plot([math.sqrt(n) for n in ns], [float(log10(pk[k][n])) for n in ns], 'k'+st, label=r'$k=%d$' % k)
+    ax.plot([math.sqrt(n) for n in ns], [float(log10(pk[k][n])) for n in ns], st, color={1:'#1f5fbf',2:'#c0392b',5:'#1e8449',10:'#7d3c98'}[k], label=r'$k=%d$' % k)
 ax.set_xlabel(r'$\sqrt{n}$'); ax.set_ylabel(r'$\log_{10}p_k(n)$'); ax.grid(True); ax.legend(loc='upper left')
 fig.tight_layout(); fig.savefig(os.path.join(OUT, 'bosonic_counts.pdf')); plt.close(fig)
 # ---------- N=1: kappa, d, N_k(j) ----------
@@ -131,10 +131,10 @@ for n in range(1, KN+1):
 beta = [(-1)**k*sum(dd[i]*Lam[k-i] for i in range(k+1)) for k in range(3001)]
 fig, ax = plt.subplots(figsize=(5.2, 3.0))
 ks = list(range(1, 61))
-ax.plot([k for k in ks if beta[k] > 0], [math.log10(abs(beta[k])) for k in ks if beta[k] > 0], 'ko', ms=3, label=r'$\beta_k>0$')
-ax.plot([k for k in ks if beta[k] < 0], [math.log10(abs(beta[k])) for k in ks if beta[k] < 0], 'o', mfc='white', mec='k', ms=3, label=r'$\beta_k<0$')
+ax.plot([k for k in ks if beta[k] > 0], [math.log10(abs(beta[k])) for k in ks if beta[k] > 0], 'o', color='#1f5fbf', ms=3, label=r'$\beta_k>0$')
+ax.plot([k for k in ks if beta[k] < 0], [math.log10(abs(beta[k])) for k in ks if beta[k] < 0], 'o', mfc='white', mec='#c0392b', ms=3, label=r'$\beta_k<0$')
 kk = [k/10 for k in range(80, 601)]
-ax.plot(kk, [math.log10(math.pi/(2*math.sqrt(k))*math.exp(math.pi*math.sqrt(k/2))) for k in kk], color='0.5', lw=0.9, label='asymptotic law')
+ax.plot(kk, [math.log10(math.pi/(2*math.sqrt(k))*math.exp(math.pi*math.sqrt(k/2))) for k in kk], color='#1e8449', lw=0.9, label='asymptotic law')
 ax.set_xlabel(r'$k$'); ax.set_ylabel(r'$\log_{10}|\beta_k|$'); ax.grid(True); ax.legend(loc='upper left')
 fig.tight_layout(); fig.savefig(os.path.join(OUT, 'ramond_index.pdf')); plt.close(fig)
 # ---------- Ramond primaries via the exact formula ----------
@@ -196,19 +196,19 @@ print("N_k(1) < R_k(1) for all k <= 3000:", ok, " min ratio R_k(1)/N_k(1) =", mp
 # windings figure
 def wind(k, n): return [float(log10(mpf(4096)**r*rser[r][n-r]*eser[r][k-r]/2)) for r in range(1, min(k, n)+1)]
 fig, ax = plt.subplots(figsize=(5.2, 3.1))
-ax.plot(range(1, 21), wind(20, 20), 'ko-', ms=3, label=r'$k=n=20$')
-ax.plot(range(1, 6), wind(20, 5), 'ks--', ms=3, mfc='white', label=r'$k=20$, $n=5$')
-ax.plot(range(1, 6), wind(5, 20), 'k^:', ms=3, label=r'$k=5$, $n=20$')
+ax.plot(range(1, 21), wind(20, 20), 'o-', color='#1f5fbf', ms=3, label=r'$k=n=20$')
+ax.plot(range(1, 6), wind(20, 5), 's--', color='#c0392b', ms=3, mfc='white', label=r'$k=20$, $n=5$')
+ax.plot(range(1, 6), wind(5, 20), '^:', color='#1e8449', ms=3, label=r'$k=5$, $n=20$')
 ax.set_xticks(range(0, 21, 4)); ax.set_xlabel(r'winding $r$'); ax.set_ylabel(r'$\log_{10}\,\frac{1}{2}4096^r\rho_r(n-r)e_r(k-r)$'); ax.grid(True); ax.legend(loc='lower right')
 fig.tight_layout(); fig.savefig(os.path.join(OUT, 'windings.pdf')); plt.close(fig)
 print("winding maximum for k=n=20 at r =", 1+max(range(20), key=lambda i: wind(20, 20)[i]))
 # window figure
 ks = list(range(1, 61))
 fig, ax = plt.subplots(figsize=(5.2, 3.1))
-ax.plot(ks, [math.log10(2048*e1[k-1]-beta[k]) for k in ks], 'ko-', ms=2.5, label=r'$R_k(1)$, Ramond bound')
-ax.plot(ks, [math.log10(NK1(k)) for k in ks], 'o-', color='k', mfc='white', ms=2.5, label=r'$N_k(1)$, NS bound')
+ax.plot(ks, [math.log10(2048*e1[k-1]-beta[k]) for k in ks], 'o-', color='#1f5fbf', ms=2.5, label=r'$R_k(1)$, Ramond bound')
+ax.plot(ks, [math.log10(NK1(k)) for k in ks], 'o-', color='#d35400', mfc='white', ms=2.5, label=r'$N_k(1)$, NS bound')
 ev = [k for k in ks if k >= 8 and k % 2 == 0]
-ax.plot(ev, [math.log10(-beta[k]) for k in ev], 'k^-', ms=3, label=r'$-\beta_k$, even $k\geq 8$')
+ax.plot(ev, [math.log10(-beta[k]) for k in ev], '^-', color='#c0392b', ms=3, label=r'$-\beta_k$, even $k\geq 8$')
 ax.set_xlabel(r'$k$'); ax.set_ylabel(r'$\log_{10}$'); ax.grid(True); ax.legend(loc='upper left')
 fig.tight_layout(); fig.savefig(os.path.join(OUT, 'window.pdf')); plt.close(fig)
 # ---------- N=2 figures ----------
@@ -229,10 +229,10 @@ def rho2(N):
 ms = list(range(1, 801, 2))
 vals = [(2*C(2*m-1)-rho2(2*m-1))/m for m in ms]
 fig, ax = plt.subplots(figsize=(5.2, 3.0))
-ax.plot(ms, vals, 'o', color='0.4', ms=1.6, mec='none', label=r'$(2C(2m-1)-\rho(2m-1))/m$')
+ax.plot(ms, vals, 'o', color='#1f5fbf', ms=1.6, mec='none', label=r'$(2C(2m-1)-\rho(2m-1))/m$')
 xx = [x/10 for x in range(10, 8001)]
-ax.plot(xx, [3-1/x for x in xx], 'k-', label=r'$(3m-1)/m$')
-ax.axhline(math.pi, color='k', ls='--', lw=1.2, label=r'$\pi$')
+ax.plot(xx, [3-1/x for x in xx], '-', color='#1e8449', label=r'$(3m-1)/m$')
+ax.axhline(math.pi, color='#c0392b', ls='--', lw=1.2, label=r'$\pi$')
 ax.set_xlim(0, 800); ax.set_ylim(1.9, 3.35); ax.set_xlabel(r'$m$ (odd)'); ax.grid(True); ax.legend(loc='lower right')
 fig.tight_layout(); fig.savefig(os.path.join(OUT, 'odd_constraint.pdf')); plt.close(fig)
 print("time %.0f s" % (time.time()-t0))
