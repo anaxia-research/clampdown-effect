@@ -1,8 +1,9 @@
 # Validation at the Edge of Reach — computations
 
 Programs and output logs for the computations used in the four validation
-records of the paper *Validation at the Edge of Reach: Proof, Computation and
-Experiment* by Deep Bhattacharjee and Ushashi Bhattacharya (the next version
+records of the paper *Validation at the Edge of Reach: The Divisor-Sum Inequality for Twenty-Six-Free
+Integers, Wasserstein Contraction of Maxwell Molecules, Black Hole Counts in
+Extremal Gravity and Signs of Six-Point Amplitudes* by Deep Bhattacharjee and Ushashi Bhattacharya (the next version
 of Preprints 202104.0353, *The Clampdown Effect*).
 
 | Folder | Record | What the programs do |
